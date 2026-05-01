@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback } from "react";
 
 const SERVICES = {
   "Council Buildings": [
-    { id: 1, name: "Ealing Town Hall and Perceval House" },
+    { id: "1a", name: "Ealing Town Hall" },
+    { id: "1b", name: "Perceval House" },
   ],
   "Sports & Leisure Facilities": [
     { id: 2, name: "West London Academy Sports Centre" },
