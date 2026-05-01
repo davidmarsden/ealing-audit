@@ -1,6 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 
 const SERVICES = {
+  "Council Buildings": [
+    { id: 1, name: "Ealing Town Hall and Perceval House" },
+  ],
   "Sports & Leisure Facilities": [
     { id: 2, name: "West London Academy Sports Centre" },
     { id: 3, name: "Greenford Sports Centre" },
@@ -152,7 +155,7 @@ export default function App() {
         <div style={{ padding: "32px 28px 28px", position: "relative" }}>
           <div style={{ fontSize: "10px", letterSpacing: "3px", color: "#8aaa80", textTransform: "uppercase", marginBottom: "8px" }}>Welcome Guide for New Residents — Public Audit</div>
           <h1 style={{ fontFamily: "'Courier New', Courier, monospace", fontSize: "clamp(22px, 4vw, 36px)", fontWeight: "700", color: "#e8f0e0", margin: "0 0 4px 0", lineHeight: 1.2 }}>WHAT'S STILL THERE?</h1>
-          <div style={{ fontSize: "13px", color: "#a0c090", marginTop: "12px", maxWidth: "520px", lineHeight: 1.7 }}>
+          <div style={{ fontSize: "15px", color: "#a0c090", marginTop: "12px", maxWidth: "520px", lineHeight: 1.7 }}>
             In 2010, Ealing Council listed 47 facilities in their welcome guide.
             The guide is still on their website — unchanged. Help us crowdsource
             what survived fourteen years of austerity.
@@ -205,7 +208,7 @@ export default function App() {
           <div style={{ textAlign: "center", color: "#8a8070", padding: "60px 0", fontSize: "14px", fontStyle: "italic", borderTop: "1px dashed #b8b0a0" }}>No entries match this filter yet.</div>
         ) : Object.entries(filteredServices).map(([section, items]) => (
           <div key={section} style={{ marginBottom: "36px" }}>
-            <div style={{ background: "#4a6741", color: "#e8f0e0", padding: "5px 12px", fontSize: "10px", letterSpacing: "3px", textTransform: "uppercase", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ background: "#4a6741", color: "#e8f0e0", padding: "6px 14px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span>{section}</span>
               <span style={{ color: "#8aaa80" }}>{items.length} entries</span>
             </div>
@@ -221,7 +224,7 @@ export default function App() {
                   <div key={item.id} style={{ borderBottom: idx === items.length - 1 ? "none" : "1px solid #d8d0c4", background: status ? status.bg : (idx % 2 === 0 ? "#f0ece4" : "#ece8e0"), transition: "background 0.3s" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 14px", cursor: "pointer" }} onClick={() => setExpandedItem(isExpanded ? null : item.id)}>
                       <div style={{ width: 26, height: 26, border: `1px solid ${status ? status.border : "#b8b0a0"}`, borderRadius: "2px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "700", color: status ? status.color : "#8a8070", background: status ? `${status.border}22` : "#e8e4dc", flexShrink: 0 }}>{item.id}</div>
-                      <div style={{ flex: 1, fontSize: "14px", color: status ? status.color : "#3a3530", textDecoration: status?.strike ? "line-through" : "none", textDecorationColor: status?.color, textDecorationThickness: "2px", opacity: status?.strike ? 0.72 : 1, transition: "all 0.2s" }}>{item.name}</div>
+                      <div style={{ flex: 1, fontSize: "16px", color: status ? status.color : "#3a3530", textDecoration: status?.strike ? "line-through" : "none", textDecorationColor: status?.color, textDecorationThickness: "2px", opacity: status?.strike ? 0.72 : 1, transition: "all 0.2s" }}>{item.name}</div>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
                         {isSaving && <span style={{ fontSize: "9px", color: "#7a7060", letterSpacing: "1px" }}>SAVING…</span>}
                         {noteData && !isSaving && <div style={{ fontSize: "9px", color: "#7a6020", background: "#f5f0dc", border: "1px solid #c0a040", padding: "1px 5px", borderRadius: "2px", letterSpacing: "1px", textTransform: "uppercase" }}>NOTE</div>}
@@ -233,31 +236,31 @@ export default function App() {
                     {isExpanded && (
                       <div style={{ borderTop: "1px dashed #c8c0b4", padding: "16px 14px 16px 52px", background: "#e8e4dc" }}>
                         <div style={{ marginBottom: "16px" }}>
-                          <div style={{ fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#8a8070", marginBottom: "8px" }}>Mark status:</div>
+                          <div style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#8a8070", marginBottom: "8px" }}>Mark status:</div>
                           <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                             {STATUS_OPTIONS.map(s => (
-                              <button key={s.value} onClick={() => setStatus(item.id, s.value)} style={{ padding: "5px 12px", border: statusVal === s.value ? `2px solid ${s.color}` : "1px solid #c0b8a8", background: statusVal === s.value ? s.bg : "#f0ece4", color: statusVal === s.value ? s.color : "#6a6050", fontSize: "11px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace", fontWeight: statusVal === s.value ? "700" : "400", borderRadius: "2px", transition: "all 0.15s" }}>{s.label}</button>
+                              <button key={s.value} onClick={() => setStatus(item.id, s.value)} style={{ padding: "6px 14px", border: statusVal === s.value ? `2px solid ${s.color}` : "1px solid #c0b8a8", background: statusVal === s.value ? s.bg : "#f0ece4", color: statusVal === s.value ? s.color : "#6a6050", fontSize: "13px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace", fontWeight: statusVal === s.value ? "700" : "400", borderRadius: "2px", transition: "all 0.15s" }}>{s.label}</button>
                             ))}
                           </div>
                         </div>
                         <div>
-                          <div style={{ fontSize: "9px", letterSpacing: "2px", textTransform: "uppercase", color: "#8a8070", marginBottom: "8px" }}>
+                          <div style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#8a8070", marginBottom: "8px" }}>
                             What do you know?
-                            {noteData && <span style={{ color: "#2d5a2d", marginLeft: "8px", textTransform: "none", letterSpacing: 0 }}>✓ note recorded {formatTimestamp(noteData.timestamp)}</span>}
+                            {noteData && <span style={{ color: "#2d5a2d", marginLeft: "8px", textTransform: "none", letterSpacing: 0, fontSize: "13px" }}>✓ note recorded {formatTimestamp(noteData.timestamp)}</span>}
                           </div>
                           {editingNote === item.id ? (
                             <div>
                               <textarea value={noteInput} onChange={e => setNoteInput(e.target.value)} placeholder="e.g. Closed 2018, demolished for housing. Pool filled in. No replacement provided." rows={3} autoFocus
-                                style={{ width: "100%", background: "#faf8f4", border: "1px solid #b8b0a0", borderRadius: "2px", color: "#2a2520", padding: "10px", fontSize: "13px", fontFamily: "'Courier New', Courier, monospace", resize: "vertical", outline: "none", boxSizing: "border-box", lineHeight: 1.6 }} />
+                                style={{ width: "100%", background: "#faf8f4", border: "1px solid #b8b0a0", borderRadius: "2px", color: "#2a2520", padding: "10px", fontSize: "15px", fontFamily: "'Courier New', Courier, monospace", resize: "vertical", outline: "none", boxSizing: "border-box", lineHeight: 1.6 }} />
                               <div style={{ display: "flex", gap: "8px", marginTop: "8px" }}>
-                                <button onClick={() => saveNote(item.id)} style={{ padding: "6px 16px", background: "#4a6741", border: "none", borderRadius: "2px", color: "#e8f0e0", fontSize: "11px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace", letterSpacing: "1px" }}>SAVE NOTE</button>
-                                <button onClick={() => setEditingNote(null)} style={{ padding: "6px 14px", background: "transparent", border: "1px solid #b8b0a0", borderRadius: "2px", color: "#8a8070", fontSize: "11px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace" }}>CANCEL</button>
+                                <button onClick={() => saveNote(item.id)} style={{ padding: "8px 18px", background: "#4a6741", border: "none", borderRadius: "2px", color: "#e8f0e0", fontSize: "13px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace", letterSpacing: "1px" }}>SAVE NOTE</button>
+                                <button onClick={() => setEditingNote(null)} style={{ padding: "8px 14px", background: "transparent", border: "1px solid #b8b0a0", borderRadius: "2px", color: "#8a8070", fontSize: "13px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace" }}>CANCEL</button>
                               </div>
                             </div>
                           ) : (
                             <div>
-                              {noteData && <div style={{ background: "#faf8f4", border: "1px solid #c0b8a8", borderLeft: "3px solid #7a6020", padding: "10px 12px", fontSize: "13px", color: "#4a4030", marginBottom: "8px", lineHeight: 1.7, fontStyle: "italic", fontFamily: "'Courier New', Courier, monospace" }}>{noteData.text}</div>}
-                              <button onClick={() => startNote(item.id)} style={{ padding: "5px 12px", background: "transparent", border: "1px dashed #b8b0a0", borderRadius: "2px", color: "#7a7060", fontSize: "11px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace", letterSpacing: "0.5px" }}>{noteData ? "EDIT NOTE" : "+ ADD NOTE"}</button>
+                              {noteData && <div style={{ background: "#faf8f4", border: "1px solid #c0b8a8", borderLeft: "3px solid #7a6020", padding: "10px 12px", fontSize: "15px", color: "#4a4030", marginBottom: "8px", lineHeight: 1.7, fontStyle: "italic", fontFamily: "'Courier New', Courier, monospace" }}>{noteData.text}</div>}
+                              <button onClick={() => startNote(item.id)} style={{ padding: "6px 14px", background: "transparent", border: "1px dashed #b8b0a0", borderRadius: "2px", color: "#7a7060", fontSize: "13px", cursor: "pointer", fontFamily: "'Courier New', Courier, monospace", letterSpacing: "0.5px" }}>{noteData ? "EDIT NOTE" : "+ ADD NOTE"}</button>
                             </div>
                           )}
                         </div>
@@ -270,7 +273,7 @@ export default function App() {
           </div>
         ))}
 
-        <div style={{ marginTop: "40px", padding: "16px", borderTop: "2px solid #b8b0a0", borderBottom: "2px solid #b8b0a0", background: "#e8e4dc", fontSize: "11px", color: "#7a7060", lineHeight: 1.8 }}>
+        <div style={{ marginTop: "40px", padding: "16px", borderTop: "2px solid #b8b0a0", borderBottom: "2px solid #b8b0a0", background: "#e8e4dc", fontSize: "13px", color: "#7a7060", lineHeight: 1.8 }}>
           <span style={{ fontWeight: "700", color: "#4a4030" }}>NOTE: </span>
           All 47 entries are taken directly from Ealing Council's 2010 Welcome Guide for New Residents (ref. ID/488), which remains live and unmodified on the council website as of April 2026. Reader contributions are saved and shared with all visitors. Part of the <em>Back to the Future</em> investigation on{" "}
           <a href="https://southallstories.uk" style={{ color: "#4a6741" }}>southallstories.uk</a>.
