@@ -276,7 +276,7 @@ export default function App() {
 
         <div style={{ marginTop: "40px", padding: "16px", borderTop: "2px solid #b8b0a0", borderBottom: "2px solid #b8b0a0", background: "#e8e4dc", fontSize: "13px", color: "#7a7060", lineHeight: 1.8 }}>
           <span style={{ fontWeight: "700", color: "#4a4030" }}>NOTE: </span>
-          All 47 entries are taken directly from Ealing Council's 2010 Welcome Guide for New Residents (ref. ID/488), which remains live and unmodified on the council website as of April 2026. Reader contributions are saved and shared with all visitors. Part of the <em>Back to the Future</em> investigation on{" "}
+          All 47 entries are taken directly from Ealing Council's 2010 Welcome Guide for New Residents (ref. ID/488), which remains live and unmodified on the council website as of 1 May 2026. Reader contributions are saved and shared with all visitors. Part of the <em>Back to the Future</em> investigation on{" "}
           <a href="https://southallstories.uk" style={{ color: "#4a6741" }}>southallstories.uk</a>.
         </div>
         <div style={{ marginTop: "12px", textAlign: "center", fontSize: "9px", color: "#aaa090", letterSpacing: "2px", textTransform: "uppercase" }}>
