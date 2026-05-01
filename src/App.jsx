@@ -159,7 +159,7 @@ export default function App() {
           <div style={{ fontSize: "15px", color: "#a0c090", marginTop: "12px", maxWidth: "520px", lineHeight: 1.7 }}>
             In 2010, Ealing Council listed 47 facilities in their welcome guide.
             The guide is still on their website — unchanged. Help us crowdsource
-            what survived fourteen years of austerity.
+            what survived sixteen years of Ealing Labour-managed austerity.
           </div>
           <div style={{ marginTop: "24px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
             {[
